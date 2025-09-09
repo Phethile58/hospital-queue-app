@@ -1,70 +1,101 @@
-import React from "react";
+import React, { useState } from "react";
 
+export default function AddPatientForm({ onAddPatient }) {
+  const [name, setName] = useState("");
+  const [age, setAge] = useState("");
+  const [reason, setReason] = useState("");
+  const [errors, setErrors] = useState({});
 
-export default function QueueList({ patients, onRemovePatient }) {
-    if (patients.length === 0) {
-    return (
-      <div className="mt-6 w-full max-w-lg bg-white shadow-md rounded-lg p-4">
-        <h2 className="text-xl font-semibold mb-4 text-gray-800">Patient Queue</h2>
-        <p className="text-gray-500">No patients in the queue yet.</p>
-    </div>
-    );
-  }
-  const currentPatient = patients[0];
-  const remainingPatients = patients.slice(1);
+  const handleSubmit = (e) => {
+    e.preventDefault();
 
-return (
-    <div className="w-full max-w-md mt-6 space-y-6">
-      {/* Now Serving Card */}
-      <div className="bg-green-100 border-l-4 border-green-500 p-4 rounded-xl shadow">
-        <h2 className="text-lg font-semibold text-green-700">
-          Now Serving: Ticket #{currentPatient.queueNumber}
-        </h2>
-        <p className="text-gray-700 font-medium">{currentPatient.name}</p>
-        <p className="text-sm text-gray-500">
-          Age: {currentPatient.age} | Reason: {currentPatient.reason}
-        </p>
+    // simple validation
+    const newErrors = {};
+    if (!name.trim()) newErrors.name = "Name is required";
+    if (!age) newErrors.age = "Age is required";
+    if (!reason.trim()) newErrors.reason = "Reason for visit is required";
+
+    if (Object.keys(newErrors).length > 0) {
+      setErrors(newErrors);
+      return;
+    }
+
+    const newPatient = {
+      id: Date.now(),
+      name,
+      age,
+      reason,
+      time: new Date().toLocaleTimeString([], {
+        hour: "2-digit",
+        minute: "2-digit",
+      }),
+    };
+
+    onAddPatient(newPatient);
+
+    // reset form
+    setName("");
+    setAge("");
+    setReason("");
+    setErrors({});
+  };
+
+  return (
+    <form
+      onSubmit={handleSubmit}
+      className="bg-white shadow-md rounded-2xl p-6 w-full max-w-md mb-6"
+    >
+      <h2 className="text-2xl font-bold mb-6 text-gray-800 text-center">
+        Add Patient
+      </h2>
+
+      <div className="space-y-4">
+        <div>
+          <input
+            type="text"
+            placeholder="Full Name"
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            className={`w-full border rounded-lg px-4 py-2 focus:ring-2 focus:outline-none ${
+              errors.name ? "border-red-500 focus:ring-red-500" : "focus:ring-blue-500"
+            }`}
+          />
+          {errors.name && <p className="text-red-500 text-sm mt-1">{errors.name}</p>}
+        </div>
+
+        <div>
+          <input
+            type="number"
+            placeholder="Age"
+            value={age}
+            onChange={(e) => setAge(e.target.value)}
+            className={`w-full border rounded-lg px-4 py-2 focus:ring-2 focus:outline-none ${
+              errors.age ? "border-red-500 focus:ring-red-500" : "focus:ring-blue-500"
+            }`}
+          />
+          {errors.age && <p className="text-red-500 text-sm mt-1">{errors.age}</p>}
+        </div>
+
+        <div>
+          <input
+            type="text"
+            placeholder="Reason for Visit"
+            value={reason}
+            onChange={(e) => setReason(e.target.value)}
+            className={`w-full border rounded-lg px-4 py-2 focus:ring-2 focus:outline-none ${
+              errors.reason ? "border-red-500 focus:ring-red-500" : "focus:ring-blue-500"
+            }`}
+          />
+          {errors.reason && <p className="text-red-500 text-sm mt-1">{errors.reason}</p>}
+        </div>
+
         <button
-          onClick={() => onRemovePatient(currentPatient.id)}
-          className="mt-3 bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition"
+          type="submit"
+          className="w-full bg-blue-600 text-white font-semibold py-2 rounded-lg hover:bg-blue-700 transition-colors"
         >
-          Mark as Done ✅
+          ➕ Add Patient
         </button>
       </div>
-
-      {/* Remaining Queue */}
-      <div className="bg-white p-6 rounded-2xl shadow-md">
-        <h2 className="text-2xl font-bold mb-4 text-gray-800">Waiting Queue</h2>
-        {remainingPatients.length === 0 ? (
-          <p className="text-gray-500">No more patients waiting.</p>
-
-    ) : (
-        <ul className="space-y-4">
-          {remainingPatients.map((patient) => (
-            <li
-              key={patient.id}
-              className="flex justify-between items-center border-b pb-2"
-            > 
-        <div>
-                <p className="font-semibold text-gray-700">
-                    Ticket #{patient.queueNumber} -  {patient.name}
-                    </p>
-                <p className="text-sm text-gray-500">
-                  Age: {patient.age} | Reason: {patient.reason} | Time:{" "}
-                  {patient.time}
-                </p>
-              </div>
-              <button
-                onClick={() => onRemovePatient(patient.id)}
-                className="bg-red-500 text-white px-3 py-1 rounded-lg hover:bg-red-600 transition"
-              >
-                Remove
-              </button>
-            </li>
-          ))}
-        </ul>
-      )}
-      </div>
-    </div>
+    </form>
   );
 }
