@@ -14,7 +14,10 @@ export default function AddPatientForm({ onAddPatient }) {
       name,
       age,
       reason,
-      time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+      time: new Date().toLocaleTimeString([], {
+        hour: "2-digit",
+        minute: "2-digit",
+      }),
     };
 
     onAddPatient(newPatient);
@@ -28,34 +31,36 @@ export default function AddPatientForm({ onAddPatient }) {
   return (
     <form
       onSubmit={handleSubmit}
-      className="bg-white shadow rounded-lg p-6 w-full max-w-md mb-6"
+      className="bg-white shadow-lg rounded-2xl p-8 w-full max-w-md mb-6"
     >
-      <h2 className="text-xl font-bold mb-4">Add Patient</h2>
-      <div className="space-y-4">
+      <h2 className="text-2xl font-bold mb-6 text-blue-700 text-center">
+        ➕ Add Patient
+      </h2>
+      <div className="space-y-5">
         <input
           type="text"
-          placeholder="Name"
+          placeholder="Patient Name"
           value={name}
           onChange={(e) => setName(e.target.value)}
-          className="w-full border rounded p-2"
+          className="w-full border border-gray-300 rounded-lg p-3 focus:ring-2 focus:ring-blue-400 focus:outline-none"
         />
         <input
           type="number"
           placeholder="Age"
           value={age}
           onChange={(e) => setAge(e.target.value)}
-          className="w-full border rounded p-2"
+          className="w-full border border-gray-300 rounded-lg p-3 focus:ring-2 focus:ring-blue-400 focus:outline-none"
         />
         <input
           type="text"
-          placeholder="Reason for visit"
+          placeholder="Reason for Visit"
           value={reason}
           onChange={(e) => setReason(e.target.value)}
-          className="w-full border rounded p-2"
+          className="w-full border border-gray-300 rounded-lg p-3 focus:ring-2 focus:ring-blue-400 focus:outline-none"
         />
         <button
           type="submit"
-          className="w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700"
+          className="w-full bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition"
         >
           Add Patient
         </button>
